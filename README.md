@@ -13,3 +13,4 @@ and measure how the Auto Scaling Group replaces it.
 - Created a VPC with the private address range 10.0.0.0/16.
 - Corrected a Name tag typo in AWS and in the code.
 - Ran terraform apply afterward: 0 added, 0 changed, 0 destroyed.
+- Created two subnets in separate Availability Zones: us-east-1a and us-east-1b.
