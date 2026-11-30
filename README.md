@@ -10,4 +10,6 @@ and measure how the Auto Scaling Group replaces it.
 - Configured the AWS provider for us-east-1.
 - Initialized Terraform and committed the provider lock file.
 - Ran terraform validate successfully.
-- No project infrastructure deployed yet.
+- Created a VPC with the private address range 10.0.0.0/16.
+- Corrected a Name tag typo in AWS and in the code.
+- Ran terraform apply afterward: 0 added, 0 changed, 0 destroyed.
