@@ -1,9 +1,9 @@
 # Resilient web service with Terraform
 
-A hands-on project to build a web service across two AWS Availability Zones.
+AWS web infrastructure built with Terraform across two Availability Zones.
 
-The goal is to test what happens to requests when one EC2 instance fails
-and measure how the Auto Scaling Group replaces it.
+The goal is to measure what happens to website requests when one EC2 instance
+fails and how long the Auto Scaling Group takes to replace it.
 
 ## Progress
 
@@ -15,3 +15,9 @@ and measure how the Auto Scaling Group replaces it.
 - Ran terraform apply afterward: 0 added, 0 changed, 0 destroyed.
 - Created two subnets in separate Availability Zones: us-east-1a and us-east-1b.
 - Attached an internet gateway and associated both subnets with a public route table.
+- Created two security groups and four rules to control traffic for the future load balancer and web servers.
+
+## Current status
+
+Networking and security rules are deployed.
+The load balancer and web servers have not been created yet.
