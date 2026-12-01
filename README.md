@@ -20,3 +20,5 @@ fails and how long the Auto Scaling Group takes to replace it.
 - Created an EC2 launch template with Amazon Linux, t3.micro, a public IP, and the web security group.
 - Added a startup script to install Apache and serve a page showing the instance hostname.
 - Corrected an instance-type typo and updated the template. No EC2 instances launched yet.
+- Created an Auto Scaling Group with two instances in separate Availability Zones.
+- Initial launches reported Authentication Failure; subsequent retries succeeded. Cleared Terraform's tainted marker after confirming both instances were healthy, then verified a no-change plan.
