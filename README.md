@@ -16,8 +16,4 @@ fails and how long the Auto Scaling Group takes to replace it.
 - Created two subnets in separate Availability Zones: us-east-1a and us-east-1b.
 - Attached an internet gateway and associated both subnets with a public route table.
 - Created two security groups and four rules to control traffic for the future load balancer and web servers.
-
-## Current status
-
-Networking and security rules are deployed.
-The load balancer and web servers have not been created yet.
+- Looked up the Amazon Linux 2023 image ID using an AWS public SSM parameter and exposed it as a Terraform output.
