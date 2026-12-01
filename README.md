@@ -17,3 +17,6 @@ fails and how long the Auto Scaling Group takes to replace it.
 - Attached an internet gateway and associated both subnets with a public route table.
 - Created two security groups and four rules to control traffic for the future load balancer and web servers.
 - Looked up the Amazon Linux 2023 image ID using an AWS public SSM parameter and exposed it as a Terraform output.
+- Created an EC2 launch template with Amazon Linux, t3.micro, a public IP, and the web security group.
+- Added a startup script to install Apache and serve a page showing the instance hostname.
+- Corrected an instance-type typo and updated the template. No EC2 instances launched yet.
