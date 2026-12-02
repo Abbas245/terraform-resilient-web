@@ -40,3 +40,11 @@ The replacement first answered successfully at 16:06:02 CST, 70 seconds after Au
 - [HTTP response counts](Docs/Evidence/failure-test-http-counts.png) and [timestamps of failed requests](Docs/Evidence/failure-test-http-timeline.png)
 - [Auto Scaling replacement activity](Docs/Evidence/instance-replacement-activity.png) and [first successful reply from the replacement](Docs/Evidence/first-replacement-response.png)
 - [Responses from both instances after recovery](Docs/Evidence/replacement-server-response.png)
+
+## Rolling update
+
+I changed the page greeting from “Hello from” to “Welcome from.” Auto Scaling used the updated launch template to replace the two instances one at a time. The load balancer checked that each new instance could serve the page.
+
+I sent requests to the same address throughout the rollout. Both new instances returned “Welcome from,” AWS reported the refresh as successful, and all 1,071 recorded requests returned HTTP 200.
+
+[First handoff](Docs/Evidence/rolling-update-first-new-response.png) · [Second handoff](Docs/Evidence/rolling-update-second-handoff.png) · [AWS refresh result](Docs/Evidence/rolling-update-complete.png) · [HTTP response counts](Docs/Evidence/rolling-update-http-counts.png)
