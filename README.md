@@ -28,6 +28,15 @@ An Auto Scaling Group maintains two `t3.micro` instances and registers them with
 
 The first two instance launches returned `Authentication Failure`. The [Auto Scaling activity history](Docs/Evidence/session-2-launch-retry.png) showed that AWS retried successfully. Terraform still proposed replacing the group after the failed apply. After confirming that both instances were healthy in Auto Scaling, I cleared the replacement marker with `terraform untaint` and verified that the next plan showed no changes.
 
-## Next test
+## Instance failure test
 
-The public endpoint has been verified during normal operation. The next test will take one instance out of service while requests are running, count any failed requests, and measure how long it takes for the replacement to start serving traffic.
+I terminated one EC2 instance while sending requests to the load balancer. The remaining instance continued to serve requests, and Auto Scaling launched a replacement that also passed its health checks and served the page.
+
+During the test, 398 of 405 requests returned HTTP 200. Three returned HTTP 502, and four received no HTTP response. The seven failures occurred between 16:04:31 and 16:04:53 CST.
+
+The replacement first answered successfully at 16:06:02 CST, 70 seconds after Auto Scaling recorded the original instance being taken out of service. That measures how long it took to see the replacement answer. The remaining instance was already serving requests during that time.
+
+- [Baseline responses from both instances](Docs/Evidence/baseline-http-responses.png)
+- [HTTP response counts](Docs/Evidence/failure-test-http-counts.png) and [timestamps of failed requests](Docs/Evidence/failure-test-http-timeline.png)
+- [Auto Scaling replacement activity](Docs/Evidence/instance-replacement-activity.png) and [first successful reply from the replacement](Docs/Evidence/first-replacement-response.png)
+- [Responses from both instances after recovery](Docs/Evidence/replacement-server-response.png)
