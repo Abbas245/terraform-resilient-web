@@ -4,24 +4,18 @@ resource "aws_vpc" "main" {
     Name = "resilient-web-vpc"
   }
 } 
-resource "aws_subnet" "public_a" {  
-  vpc_id            = aws_vpc.main.id
-  cidr_block        = "10.0.1.0/24"
-  availability_zone = "us-east-1a"
-    tags = {
-    Name = "resilient-web-public-a"
-    }
-}
+resource "aws_subnet" "public" {
+  for_each = local.public_subnets
 
-resource "aws_subnet" "public_b" {  
-  vpc_id            = aws_vpc.main.id
-  cidr_block        = "10.0.2.0/24"
-  availability_zone = "us-east-1b"
-    tags = {
-    Name = "resilient-web-public-b"
-    }
-}
+  vpc_id = aws_vpc.main.id
+  cidr_block = each.value.cidr_block
+  availability_zone = each.value.availability_zone
 
+  tags = {
+    Name = "resilient-web-public-${each.key}"
+  }
+  
+}
 resource "aws_internet_gateway" "main" {
   vpc_id = aws_vpc.main.id
   tags = {
@@ -41,12 +35,12 @@ resource "aws_route_table" "public" {
 }
 
 resource "aws_route_table_association" "public_a" {
-  subnet_id      = aws_subnet.public_a.id
+  subnet_id      = aws_subnet.public["a"].id
   route_table_id = aws_route_table.public.id
 }   
 
 resource "aws_route_table_association" "public_b" {
-  subnet_id      = aws_subnet.public_b.id
+  subnet_id      = aws_subnet.public["b"].id
   route_table_id = aws_route_table.public.id
 }
 
@@ -104,4 +98,14 @@ resource "aws_vpc_security_group_egress_rule" "web_outbound" {
  
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "-1"
+}
+
+moved {
+  from = aws_subnet.public_a
+  to = aws_subnet.public["a"]
+}
+
+moved {
+  from = aws_subnet.public_b
+  to = aws_subnet.public["b"]
 }
