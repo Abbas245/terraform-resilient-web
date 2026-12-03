@@ -5,10 +5,7 @@ resource "aws_lb" "web" {
 
   security_groups = [aws_security_group.alb.id]
 
-  subnets = [
-    aws_subnet.public_a.id,
-    aws_subnet.public_b.id,
-  ]
+  subnets = local.public_subnet_ids
 }
 resource "aws_lb_target_group" "web" {
   name     = "resilient-web-targets"

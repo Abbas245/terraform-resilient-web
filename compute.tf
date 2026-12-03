@@ -1,7 +1,7 @@
 resource "aws_launch_template" "web" {
   name_prefix = "resilient-web-"
   image_id = nonsensitive(data.aws_ssm_parameter.amazon_linux.value)
-  instance_type = "t3.micro"
+  instance_type = var.instance_type
   network_interfaces {
     associate_public_ip_address = true
     security_groups = [aws_security_group.web.id]
@@ -16,10 +16,7 @@ resource "aws_autoscaling_group" "web" {
   target_group_arns = [aws_lb_target_group.web.arn]
   health_check_type = "ELB"
 
-  vpc_zone_identifier = [
-    aws_subnet.public_a.id,
-    aws_subnet.public_b.id
-  ]
+  vpc_zone_identifier = local.public_subnet_ids
 
   launch_template {
     id      = aws_launch_template.web.id
