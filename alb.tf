@@ -1,30 +1,22 @@
-resource "aws_lb" "web" {
-  name = "resilient-web-alb"
-  internal = false
-  load_balancer_type = "application"
+module "load_balancer" {
+  source = "./modules/load-balancer"
 
-  security_groups = [aws_security_group.alb.id]
-
-  subnets = local.public_subnet_ids
-}
-resource "aws_lb_target_group" "web" {
-  name     = "resilient-web-targets"
-  port     = 80
-  protocol = "HTTP"
-  vpc_id   = aws_vpc.main.id
-
-  health_check {
-    path = "/"
-  }
+  vpc_id            = aws_vpc.main.id
+  subnet_ids        = local.public_subnet_ids
+  security_group_id = aws_security_group.alb.id
 }
 
-resource "aws_lb_listener" "http" {
-  load_balancer_arn = aws_lb.web.arn
-  port              = 80
-  protocol          = "HTTP"
+moved {
+  from = aws_lb.web
+  to   = module.load_balancer.aws_lb.web
+}
 
-  default_action {
-    type             = "forward"
-    target_group_arn = aws_lb_target_group.web.arn
-  }
+moved {
+  from = aws_lb_listener.http
+  to   = module.load_balancer.aws_lb_listener.http
+}
+
+moved {
+  from = aws_lb_target_group.web
+  to   = module.load_balancer.aws_lb_target_group.web
 }
