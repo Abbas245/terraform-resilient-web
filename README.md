@@ -48,3 +48,9 @@ I changed the page greeting from “Hello from” to “Welcome from.” Auto Sc
 I sent requests to the same address throughout the rollout. Both new instances returned “Welcome from,” AWS reported the refresh as successful, and all 1,071 recorded requests returned HTTP 200.
 
 [First handoff](Docs/Evidence/rolling-update-first-new-response.png) · [Second handoff](Docs/Evidence/rolling-update-second-handoff.png) · [AWS refresh result](Docs/Evidence/rolling-update-complete.png) · [HTTP response counts](Docs/Evidence/rolling-update-http-counts.png)
+
+## Remote state and locking
+
+I moved Terraform’s state from my local machine to a private S3 bucket with versioning enabled. Terraform still recognized the existing AWS resources after the move. [State file in S3](Docs/Evidence/s3-state-object.png)
+
+To test locking, I left `terraform apply` at its approval prompt and ran `terraform plan` in a second terminal. Terraform blocked the second run because the first held the lock. I canceled the apply and confirmed that the lock file disappeared. [Lock test result](Docs/Evidence/s3-state-lock-test.png)
