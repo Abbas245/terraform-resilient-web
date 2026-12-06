@@ -54,3 +54,9 @@ I sent requests to the same address throughout the rollout. Both new instances r
 I moved Terraform’s state from my local machine to a private S3 bucket with versioning enabled. Terraform still recognized the existing AWS resources after the move. [State file in S3](Docs/Evidence/s3-state-object.png)
 
 To test locking, I left `terraform apply` at its approval prompt and ran `terraform plan` in a second terminal. Terraform blocked the second run because the first held the lock. I canceled the apply and confirmed that the lock file disappeared. [Lock test result](Docs/Evidence/s3-state-lock-test.png)
+
+## Cleanup
+
+I ran `terraform destroy` to remove all 18 Terraform-managed resources. I then checked AWS and confirmed that the EC2 instances were terminated and the load balancer was gone. Once Terraform finished using the S3 state bucket, I emptied and deleted it.
+
+[Terraform destroy result](Docs/Evidence/terraform-destroy-complete.png)
